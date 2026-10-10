@@ -5,6 +5,8 @@
 //! Heuristic, not a proof — but every finding is evidence-backed
 //! (file + line + matched text).
 
+mod organelle;
+
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 use thiserror::Error;
