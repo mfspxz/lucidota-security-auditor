@@ -163,9 +163,9 @@ mod tests {
                 serde_json::json!({"target": d.to_string_lossy()}),
             )
             .expect("scan call");
-        assert_eq!(out["files_scanned"], 1);
-        assert_eq!(out["blocking"], true);
-        let findings = out["findings"].as_array().unwrap();
+        assert_eq!(out.output["files_scanned"], 1);
+        assert_eq!(out.output["blocking"], true);
+        let findings = out.output["findings"].as_array().unwrap();
         assert!(
             findings.iter().any(|f| f["check"] == "secret-literal"
                 && f["severity"] == "Critical"),
